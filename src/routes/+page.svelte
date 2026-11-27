@@ -30,7 +30,7 @@
                 <div>
                     <h5>Let’s connect and bring ideas to life!</h5>
                     <p>
-                        If your interested to chat about emerging topics I'm always happy to have a coffee chat and talk!
+                        If your interested to chat about emerging topics. I'm always happy to have a coffee chat and talk!
                     </p>
                     <p>
                         You can reach me on <a

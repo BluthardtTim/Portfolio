@@ -240,7 +240,7 @@
   }
   .card {
     width: 100%;
-    height: 480px;
+    height: 420px;
     background-color: rgba(249, 249, 249, 1);
     transition: background-color 240ms ease, border-color 240ms ease, transform 0.3s ease;
     border-radius: 22px;

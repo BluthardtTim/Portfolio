@@ -560,21 +560,26 @@
     .overlay-backdrop {
         position: fixed;
         inset: 0;
-        background: rgba(0,0,0,0.5);
-        backdrop-filter: blur(12px);
+        background: rgba(255,255,255,0.45);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
         display: flex;
         align-items: center;
         justify-content: center;
         z-index: 10000;
-        padding: 32px;
+        padding: 20px;
+    }
+
+    :global(html[data-theme='dark']) .overlay-backdrop {
+        background: rgba(30,30,30,0.5);
     }
 
     .overlay-card {
         background: var(--bg);
         border-radius: 20px;
         width: 100%;
-        max-width: 960px;
-        height: 80vh;
+        max-width: 1280px;
+        height: 90vh;
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
         overscroll-behavior: contain;
@@ -591,7 +596,7 @@
 
     .overlay-video-card {
         height: auto;
-        max-height: 80vh;
+        max-height: 90vh;
         overflow: hidden;
         background: #000;
         flex-shrink: 0;
@@ -615,7 +620,7 @@
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
         overscroll-behavior: contain;
-        height: 80vh;
+        height: 90vh;
         background: #fff;
     }
 
@@ -659,12 +664,12 @@
             padding: 16px;
         }
         .overlay-card {
-            height: 80vh;
-            max-height: 80vh;
+            height: 90vh;
+            max-height: 90vh;
         }
         .overlay-video-card {
             height: auto;
-            max-height: 80vh;
+            max-height: 90vh;
         }
         .canvas-center h1 { font-size: 2rem; white-space: nowrap; }
         .float-card-anchor { width: 230px; }

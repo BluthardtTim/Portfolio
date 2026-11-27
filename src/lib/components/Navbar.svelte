@@ -53,6 +53,7 @@
         }
 
         await tick(); // warte auf DOM update
+        await document.fonts.ready; // warte auf Schriftarten
         updateHighlightPosition();
     });
 
@@ -164,33 +165,26 @@
         position: relative;
         height: 56px;
         padding: 4px;
-        /* Halbtransparenter Hintergrund statt globaler Opacity */
-        background-color: rgba(0, 0, 0, 0.65);
-        border: solid 1px #8e8e8e;
+        background: linear-gradient(180deg, rgb(70, 68, 68) 0%, rgb(41, 41, 41) 100%);
+        border: solid 1px #646464;
         border-radius: 50px;
         box-shadow:
-            0 1px 2px rgba(0, 0, 0, 0.16),
-            0 8px 18px rgba(0, 0, 0, 0.18),
-            inset 0 1px 0 rgba(255, 255, 255, 0.12),
-            inset 0 -1px 0 rgba(0, 0, 0, 0.24);
+            0 5px 6px rgba(0, 0, 0, 0.10),
+            0 21px 10.5px rgba(0, 0, 0, 0.09),
+            0 47px 14px rgba(0, 0, 0, 0.05),
+            inset 0 1px 0 rgba(255, 255, 255, 0.08),
+            inset 0 -1px 0 rgba(0, 0, 0, 0.30);
         display: flex;
         align-items: center;
-        justify-content: space-around;
-        transition: all 0.3s ease-in-out;
         z-index: 100;
-        /* Blur direkt auf dem Container, damit er die Pille vollständig füllt */
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        /* Clipping auf die abgerundete Form */
+        backdrop-filter: blur(7.5px);
+        -webkit-backdrop-filter: blur(7.5px);
         overflow: hidden;
-        pointer-events: auto; /* sicherstellen, dass die Leiste Events fängt */
+        pointer-events: auto;
     }
     .NavbarWrapper p {
         font-size: 16px;
         font-weight: 400;
-    }
-    .NavbarWrapper:hover {
-        animation: bounce 0.5s;
     }
 
     .highlight {
@@ -200,43 +194,30 @@
         bottom: 4px;
         background-color: white;
         border-radius: 24px;
-        transition: all 0.5s;
+        transition: left 0.45s cubic-bezier(0.4, 0, 0.2, 1), width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
         z-index: 0;
         pointer-events: none; /* Highlight soll Klicks nicht abfangen */
     }
     .active {
-        color: black;
+        color: #272727;
     }
     .NavButton {
         height: 100%;
-        padding: 0px 26px;
+        padding: 0px 24px;
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 5px;
         z-index: 1;
     }
     .ankerlink {
         text-decoration: none;
         z-index: 2;
-        color: #cccccc;
+        color: #e5e5e5;
         display: block;
         height: 100%;
     }
     .ankerlink:hover {
         color: white;
-    }
-
-    @keyframes bounce {
-        0% {
-            transform: scale(1);
-        }
-        50% {
-            transform: scale(1.01);
-        }
-        100% {
-            transform: scale(1);
-        }
     }
 
     @media (max-width: 800px) {

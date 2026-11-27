@@ -83,7 +83,6 @@
             <ScrollFullscreenVideo
                 src="https://utfs.io/f/loaxtTGhsSQCzDelWxaPCfwprO3YDHiBVoEkqcNWj0ZUhuad"
                 alt="Ben Showreel"
-                sectionHeight={260}
             >
                 <track
                     kind="captions"
