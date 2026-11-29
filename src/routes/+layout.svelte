@@ -6,6 +6,7 @@
     import { injectSpeedInsights } from '@vercel/speed-insights/sveltekit';
   import { onMount } from 'svelte';
   import { getInitialTheme, applyTheme } from '$lib/theme';
+  import { SITE_URL, SITE_NAME, PERSON_ID, WEBSITE_ID, jsonLdScript } from '$lib/seo.js';
 
     injectAnalytics({ mode: dev ? 'development' : 'production' });
     injectSpeedInsights();
@@ -15,54 +16,58 @@
       applyTheme(theme);
     });
 
+    // Site-wide entities. Page-specific title, description, canonical and
+    // Open Graph tags live in each page's <Seo> component, never here.
     const websiteSchema = {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      name: "Tim Bluthardt",
-      url: "https://timbluthardt.com",
+      "@id": WEBSITE_ID,
+      name: SITE_NAME,
+      url: SITE_URL,
       description:
         "Portfolio of Tim Bluthardt, Interaction Designer focused on UX, product design, and physical computing.",
-      inLanguage: "en"
+      inLanguage: "en",
+      publisher: { "@id": PERSON_ID }
     };
 
     const personSchema = {
       "@context": "https://schema.org",
       "@type": "Person",
+      "@id": PERSON_ID,
       name: "Tim Bluthardt",
-      url: "https://timbluthardt.com",
+      url: SITE_URL,
       jobTitle: "Interaction Designer",
-      worksFor: {
-        "@type": "Organization",
-        name: "Freelance"
-      }
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Schwäbisch Gmünd",
+        addressCountry: "DE"
+      },
+      affiliation: {
+        "@type": "CollegeOrUniversity",
+        name: "HfG Schwäbisch Gmünd",
+        url: "https://www.hfg-gmuend.de"
+      },
+      knowsAbout: [
+        "Interaction Design",
+        "UX Design",
+        "Product Design",
+        "Spatial Computing",
+        "Physical Computing",
+        "Prototyping"
+      ]
+      // TODO (Phase 3): add sameAs: [LinkedIn, Behance, GitHub, Instagram URLs]
     };
 </script>
 
 <svelte:head>
-  <title>Tim Bluthardt</title>
-  <meta name="description" content="Portfolio of Tim Bluthardt — Interaction Designer based in Schwäbisch Gmünd. UX, product design, and physical computing." />
   <meta name="author" content="Tim Bluthardt" />
-  <meta name="robots" content="index, follow" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="canonical" href="https://timbluthardt.com" />
-
-  <!-- Open Graph -->
-  <meta property="og:site_name" content="Tim Bluthardt" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Tim Bluthardt" />
-  <meta property="og:description" content="Portfolio of Tim Bluthardt — Interaction Designer based in Schwäbisch Gmünd. UX, product design, and physical computing." />
-  <meta property="og:url" content="https://timbluthardt.com" />
-  <meta property="og:image" content="/images/faviconHighRes.png" />
-
-  <!-- Twitter Card -->
+  <meta property="og:site_name" content={SITE_NAME} />
+  <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Tim Bluthardt" />
-  <meta name="twitter:description" content="Portfolio of Tim Bluthardt — Interaction Designer based in Schwäbisch Gmünd." />
-  <meta name="twitter:image" content="/images/faviconHighRes.png" />
 
   <!-- Structured data for search engines and AI crawlers -->
-  <script type="application/ld+json">{JSON.stringify(websiteSchema)}</script>
-  <script type="application/ld+json">{JSON.stringify(personSchema)}</script>
+  {@html jsonLdScript(websiteSchema)}
+  {@html jsonLdScript(personSchema)}
 </svelte:head>
 
 <main>

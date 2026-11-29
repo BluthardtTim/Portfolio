@@ -4,7 +4,7 @@
             key: 'xtend',
             title: 'Xtend',
             description: 'The innovative way of playing Jenga',
-            imgUrl: '/images/XtendCard_mobile.png',
+            imgUrl: '/images/XtendCard_mobile.webp',
             dark: false,
             rotation: -5.5,
             startRot: 9,
@@ -16,7 +16,7 @@
             key: 'photo',
             title: 'Photography',
             description: 'A personal selection of photos',
-            imgUrl: '/images/gallerie/17.jpg',
+            imgUrl: '/images/gallerie/17.webp',
             dark: false,
             rotation: 3.8,
             startRot: -7,
@@ -28,7 +28,7 @@
             key: 'respiratory',
             title: 'Respiratory System',
             description: 'An interactive exhibition design',
-            imgUrl: '/images/RespyCard.png',
+            imgUrl: '/images/RespyCard.webp',
             dark: false,
             imgOnly: true,
             rotation: 2.5,
@@ -42,7 +42,7 @@
             key: 'growceries',
             title: 'Growceries',
             description: 'Connecting local farmers to reduce food waste',
-            imgUrl: '/images/Growceries/Grow3.png',
+            imgUrl: '/images/Growceries/Grow3.webp',
             dark: true,
             imgOnly: true,
             rotation: -4.2,
@@ -55,7 +55,7 @@
         {
             key: 'favicon',
             title: 'favicon',
-            imgUrl: '/images/faviconHighRes.png',
+            imgUrl: '/images/faviconHighRes.webp',
             dark: false,
             rotation: 7.5,
             startRot: 11,
@@ -67,6 +67,29 @@
 
     import { onMount, onDestroy } from 'svelte';
     import { browser } from '$app/environment';
+    import Seo from '$lib/components/Seo.svelte';
+
+    const linkedCards = cardDefs.filter((c) => c.route);
+
+    const seo = {
+        title: 'Playground — Interaction Design Experiments | Tim Bluthardt',
+        description: 'An interactive playground showcasing Interaction Design projects by Tim Bluthardt — drag, explore, and discover.',
+        path: '/playground',
+        image: '/og/playground.jpg',
+        jsonLd: [{
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            name: 'Playground — Tim Bluthardt',
+            url: 'https://timbluthardt.com/playground',
+            author: { '@id': 'https://timbluthardt.com/#person' },
+            hasPart: linkedCards.map((c) => ({
+                '@type': 'CreativeWork',
+                name: c.title,
+                description: c.description,
+                url: 'https://timbluthardt.com' + c.route
+            }))
+        }]
+    };
 
     let cards = cardDefs.map((c, i) => ({ ...c, x: 0, y: 0, dragging: false, hasDragged: false, settling: false, entered: false, hoverRot: -c.rotation }));
     let activeOverlay = null;
@@ -160,20 +183,15 @@
     }
 </script>
 
+<Seo {...seo} />
+
 <svelte:head>
-    <title>Playground — Tim Bluthardt</title>
-    <meta name="description" content="An interactive playground showcasing Interaction Design projects by Tim Bluthardt — drag, explore, and discover." />
-    <link rel="canonical" href="https://timbluthardt.com/playground" />
-    <meta property="og:title" content="Playground — Tim Bluthardt" />
-    <meta property="og:description" content="An interactive canvas of Interaction Design projects." />
-    <meta property="og:url" content="https://timbluthardt.com/playground" />
-    <meta name="robots" content="index, follow" />
     <!-- Preload card images -->
-    <link rel="preload" as="image" href="/images/XtendCard_mobile.png" />
-    <link rel="preload" as="image" href="/images/gallerie/17.jpg" />
-    <link rel="preload" as="image" href="/images/RespyCard.png" />
-    <link rel="preload" as="image" href="/images/Growceries/Grow3.png" />
-    <link rel="preload" as="image" href="/images/faviconHighRes.png" />
+    <link rel="preload" as="image" href="/images/XtendCard_mobile.webp" />
+    <link rel="preload" as="image" href="/images/gallerie/17.webp" />
+    <link rel="preload" as="image" href="/images/RespyCard.webp" />
+    <link rel="preload" as="image" href="/images/Growceries/Grow3.webp" />
+    <link rel="preload" as="image" href="/images/faviconHighRes.webp" />
 </svelte:head>
 
 <svelte:window on:pointermove={onPointerMove} />
@@ -184,6 +202,19 @@
         <h1>My Playground</h1>
         <h6 class="sub">Interaction Design · Portfolio</h6>
     </div>
+
+    <!-- Server-rendered project list: the floating cards below only exist
+         after hydration, so crawlers and screen readers get real links here. -->
+    <nav class="visually-hidden" aria-label="Playground projects">
+        <ul>
+            {#each linkedCards as card}
+                <li>
+                    <a href={card.route}>{card.title}</a>
+                    {#if card.description}<span> — {card.description}</span>{/if}
+                </li>
+            {/each}
+        </ul>
+    </nav>
 
     {#if mounted}
         {#each cards as card, i}
@@ -268,10 +299,10 @@
             <button class="overlay-close" on:click={() => activeOverlay = null}>✕</button>
             {#if activeOverlay.key === 'xtend'}
                 <div class="xtend-gallery">
-                    <img src="/images/Xtend/prototype.png" alt="" draggable="false" />
-                    <img src="/images/Xtend/robot.png" alt="" draggable="false" />
-                    <img src="/images/Xtend/robotControlls.png" alt="" draggable="false" />
-                    <img src="/images/Xtend/xtend.png" alt="" draggable="false" />
+                    <img src="/images/Xtend/prototype.webp" alt="" draggable="false" />
+                    <img src="/images/Xtend/robot.webp" alt="" draggable="false" />
+                    <img src="/images/Xtend/robotControlls.webp" alt="" draggable="false" />
+                    <img src="/images/Xtend/xtend.webp" alt="" draggable="false" />
                 </div>
             {:else if activeOverlay.videoUrl}
                 <div class="overlay-video-wrap">

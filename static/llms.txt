@@ -1,26 +1,24 @@
-# Tim Bluthardt Portfolio
+# Tim Bluthardt — Interaction Designer
 
-This website showcases interaction design and product design projects by Tim Bluthardt.
+> Portfolio of Tim Bluthardt, an Interaction Designer studying at HfG Schwäbisch Gmünd (Germany). Case studies in UX, product design, spatial computing and physical computing.
 
-## Primary pages
-- / : Home and project overview
-- /aboutme : Biography and background
-- /playground : Interactive experiments and prototypes
-- /imprint : Legal information
+## About
+- [About Tim Bluthardt](https://timbluthardt.com/aboutme): background, studies and interests
 
 ## Case studies
-- /ben
-- /eventphotography
-- /growceries
-- /lys
-- /spot
-- /traumpalast
+- [Spot](https://timbluthardt.com/spot): Spot is a spatial computing concept that lets people store thoughts and ideas in one place and recall them where they are needed, using location-based information in mixed reality. It was designed by Tim Bluthardt with Amelie Schlütter and Julia Zöllner in the Invention Design course, prototyped on Apple Vision Pro and shown at the "Make" exhibition.
+- [LYS](https://timbluthardt.com/lys): LYS is an intelligent home system that learns from routines and behaviour to create personal, natural interactions with everyday objects. Pilot, a family of tangible objects, serves as both the interface and a transparent window into what LYS is doing. Designed by Tim Bluthardt with Amelie Schlütter and Julia Zöllner, including working electronic prototypes.
+- [BEN — Better Evidence News](https://timbluthardt.com/ben): BEN (Better Evidence News) is a news app concept that collects content from different platforms and links it as related, supportive or contrary sources, so readers see the full context of a topic instead of an algorithmic echo chamber. Designed by Tim Bluthardt with Amelie Schlütter and Julia Zöllner.
+- [Growceries](https://timbluthardt.com/growceries): Growceries is a platform where farmers and private growers can sell surplus harvest and customers can find regional, ecological food, reducing food waste. It was created as a minimum viable product in a one-week Google Design Sprint by Tim Bluthardt with Mark Schade, Julia Zöllner and Hannah Moser, covering user research, prototyping, branding and user testing.
+- [Traumpalast App Redesign](https://timbluthardt.com/traumpalast): A redesign of the app of Traumpalast, a cinema chain in southern Germany. Tim Bluthardt, Joshua Quere and Dimitri Wagner analysed the existing customer journey and competitors, cut features using a Kano model, rebuilt the navigation and created a new visual design system so that the app reflects the cinema experience.
+- [Xtend](https://timbluthardt.com/playground/xtend): Xtend is a one-hand controller for a robot that pushes blocks out of a Jenga tower. Each of the robot's degrees of freedom (driving, strafing, rotating and moving its measuring wheel) is mapped to a single finger. The university project explored how physical interfaces differ from digital ones and how affordance tells users which control does what.
+- [Discover your Respiratory System](https://timbluthardt.com/playground/respiratorysystem): "Discover your Respiratory System" is an interactive exhibition design that simulates an x-ray view of the visitor's own lungs and shows their breathing in real time on a screen, combining learning with an immersive experience. Tim Bluthardt designed the concept with Moritz Schneidawind and Ceren Celik and built the prototype with Arduino.
 
-## Content notes
-- Project pages include images, videos, and descriptive captions.
-- The site supports light and dark mode.
-- Embedded views may append ?embed=1 for iframe usage.
+## More
+- [Playground](https://timbluthardt.com/playground): interactive canvas of smaller and experimental projects
+- [Event photography](https://timbluthardt.com/eventphotography): concert, festival and cultural event photos
+- [Photography](https://timbluthardt.com/playground/photo): personal photo selection
 
-## Crawl hints
-- Canonical root: https://timbluthardt.com/
+## Contact
+- [LinkedIn](https://www.linkedin.com/in/tim-bluthardt/)
 - Sitemap: https://timbluthardt.com/sitemap.xml

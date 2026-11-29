@@ -2,12 +2,13 @@
 <script>
     export let src;
     export let caption;
+    export let alt = caption;
 </script>
 
 <main>
     {#if src}
         <div class="image-container">
-            <img src={src} alt={caption} />
+            <img {src} alt={alt ?? ""} loading="lazy" decoding="async" />
             {#if caption}
                 <p class="caption">{caption}</p>
             {/if}

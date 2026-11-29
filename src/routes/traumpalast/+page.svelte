@@ -1,4 +1,5 @@
 <script>
+    import Credits from "$lib/components/Credits.svelte";
     import Footer from "$lib/components/Footer.svelte";
     import Image from "$lib/components/Image.svelte";
     import MoreProjects from "$lib/components/MoreProjects.svelte";
@@ -8,19 +9,14 @@
 
     let teamNames = ["Joshua Quere", "Dimitri Wagner"];
     let selectedProjects = ["Growceries", "Spot"];
+    import Seo from "$lib/components/Seo.svelte";
+    import { projectSeo } from "$lib/projects.js";
+
+    const seo = projectSeo("traumpalast");
 </script>
 
-<svelte:head>
-    <title>Traumpalast — Cinema Branding</title>
-    <meta name="description" content="Traumpalast is a cinema branding and interaction design project." />
-    <link rel="canonical" href="https://timbluthardt.com/traumpalast" />
-    <meta property="og:title" content="Traumpalast — Cinema Branding" />
-    <meta property="og:description" content="Cinema branding and interaction design project." />
-    <meta property="og:url" content="https://timbluthardt.com/traumpalast" />
-    <meta property="og:image" content="/images/Traumpalast/Traumpalast1.png" />
-    <meta name="twitter:title" content="Traumpalast — Cinema Branding" />
-    <meta name="twitter:description" content="Cinema branding and interaction design project." />
-</svelte:head>
+<Seo {...seo} />
+
 
 <main>
     <ProjectHeader
@@ -34,7 +30,7 @@
     <div class="pageWrapper">
         <div class="savespaceTop"></div>
         <div>
-            <h5>Overview of the project</h5>
+            <h1 class="h5">Traumpalast – redesigning a cinema app</h1>
             <p class="twocoloumns">
                 "Traumpalast" is a cinema chain from southern Germany with an app
                 that has an old design and needs a makeover. And that's exactly
@@ -47,7 +43,7 @@
         </div>
         <div class="spacer"></div>
         <div>
-            <h5>Why Redesign the Traumpalast App?</h5>
+            <h2 class="h5">Why Redesign the Traumpalast App?</h2>
             <p class="twocoloumns">
                 The navigation structure of the old Traumpalast app was chaotic
                 and unstructured, with many possible ways to reach the same
@@ -62,7 +58,7 @@
         </div>
         <div class="spacer"></div>
         <div>
-            <h5>Design Process</h5>
+            <h2 class="h5">Design Process</h2>
             <p class="twocoloumns">
                 With the current app in our hands, we started by examining the
                 old navigation structure. Afterwards, we created a feature list
@@ -75,13 +71,13 @@
             </p>
         </div>
         <Image
-            src="../images/Traumpalast/Wireframes.png"
+            src="../images/Traumpalast/Wireframes.webp"
             caption="mid-fidelity wireframes"
         />
 
         <div class="spacer"></div>
         <div>
-            <h5>The new Traumpalast App</h5>
+            <h2 class="h5">The new Traumpalast App</h2>
             <p class="twocoloumns">
                 To create a playful yet professional look for our app, we
                 developed brand guidelines and applied them to our product.
@@ -90,7 +86,7 @@
             </p>
         </div>
         <Image
-            src="../images/Traumpalast/Branding.png"
+            src="../images/Traumpalast/Branding.webp"
             caption="design system"
         />
 
@@ -102,11 +98,13 @@
                 process are implemented in the new design:
             </p>
         </div>
-        <Image src="../images/Traumpalast/Traum_HMW01.png" caption="" />
-        <Image src="../images/Traumpalast/Traum_HMW02.png" caption="" />
-        <Image src="../images/Traumpalast/Traum_HMW03.png" caption="" />
-        <Image src="../images/Traumpalast/Traum_HMW04.png" caption="" />
+        <Image src="../images/Traumpalast/Traum_HMW01.webp" caption="" alt="Redesigned Traumpalast cinema app: film and ticket screens (1 of 4)" />
+        <Image src="../images/Traumpalast/Traum_HMW02.webp" caption="" alt="Redesigned Traumpalast cinema app: film and ticket screens (2 of 4)" />
+        <Image src="../images/Traumpalast/Traum_HMW03.webp" caption="" alt="Redesigned Traumpalast cinema app: film and ticket screens (3 of 4)" />
+        <Image src="../images/Traumpalast/Traum_HMW04.webp" caption="" alt="Redesigned Traumpalast cinema app: film and ticket screens (4 of 4)" />
     </div>
+    <Credits project="traumpalast" />
+
     <MoreProjects projectNames={selectedProjects} />
     <div class="startpageWrapper">
         <Footer />

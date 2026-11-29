@@ -22,24 +22,18 @@
     let selectedProjects = ["BEN", "Spot"];
 
     const imgs = [
-        { src: "../images/LYS/LYSProto1.png", alt: "" },
-        { src: "../images/LYS/LYSProto2.png", alt: "" },
-        { src: "../images/LYS/LYSProto3.png", alt: "" },
+        { src: "../images/LYS/LYSProto1.webp", alt: "LYS prototype casing in front of a laptop" },
+        { src: "../images/LYS/LYSProto2.webp", alt: "LYS prototype with exposed electronics and microcontroller" },
+        { src: "../images/LYS/LYSProto3.webp", alt: "LYS electronics prototype wired to a laptop" },
     ];
+    import Seo from "$lib/components/Seo.svelte";
+    import { projectSeo } from "$lib/projects.js";
+
+    const seo = projectSeo("lys");
 </script>
 
-<svelte:head>
-    <title>LYS — Interactions shaped around you</title>
-    <meta name="description" content="LYS explores interactions shaped around the individual — a product design project bridging humans and technology." />
-    <link rel="canonical" href="https://timbluthardt.com/lys" />
-    <meta property="og:title" content="LYS — Interactions shaped around you" />
-    <meta property="og:description" content="Interactions shaped around you — bringing human and technology closer together." />
-    <meta property="og:url" content="https://timbluthardt.com/lys" />
-    <meta property="og:image" content="/images/LYS/LYS1.png" />
-    <meta name="twitter:title" content="LYS — Interactions shaped around you" />
-    <meta name="twitter:description" content="Interactions shaped around you — bringing human and technology closer together." />
-    <meta name="twitter:image" content="/images/LYS/LYS1.png" />
-</svelte:head>
+<Seo {...seo} />
+
 
 <main>
     <ProjectHeader
@@ -54,7 +48,7 @@
         <div class="savespaceTop"></div>
         <div class="project_layout">
             <div class="txt">
-                <h5>LYS - interactions shaped around you</h5>
+                <h1 class="h5">LYS - interactions shaped around you</h1>
                 <p>
                     LYS is an intelligent home system that learns from your
                     routines and behaviors, creating personal interactions with
@@ -74,11 +68,11 @@
                     >
                 </p>
             </div>
-            <img src="../images/LYS/LYSBanner.png" alt="" />
+            <img src="../images/LYS/LYSBanner.webp" alt="White ceramic LYS object on a sideboard next to a plant" loading="lazy" />
             <div class="txt">
-                <h5>
+                <h2 class="h5">
                     Technical interactions need more context to feel natural
-                </h5>
+                </h2>
                 <p>
                     Interactions with technical devices are often purely
                     functional. A light switch on the wall or the volume control
@@ -95,10 +89,10 @@
                 </p>
             </div>
             <div class="txt">
-                <h5>
+                <h2 class="h5">
                     LYS learns routines and behaviors to shape interaction
                     patterns
-                </h5>
+                </h2>
                 <p>
                     LYS continuously learns your routines and behaviors in
                     everyday life and discovers interaction patterns between you
@@ -109,9 +103,9 @@
                     vacuum cleaners shouldn't disturb you either.
                 </p>
             </div>
-            <img src="../images/LYS/LYSSolution.png" alt="" />
+            <img src="../images/LYS/LYSSolution.webp" alt="LYS object with a diagram of how the system learns from daily routines" loading="lazy" />
             <div class="txt">
-                <h5>Pilot - Control behaviors</h5>
+                <h2 class="h5">Pilot - Control behaviors</h2>
                 <p>
                     The heart of our project is Pilot, a product that
                     visualizes these abstract processes. Here, the collected
@@ -130,9 +124,9 @@
                     a direct wireless connection to analyze or delete patterns.
                 </p>
             </div>
-            <img src="../images/LYS/LYSPilot.png" alt="" />
+            <img src="../images/LYS/LYSPilot.webp" alt="Pilot: a family of four ceramic control objects for the LYS smart home system" loading="lazy" />
             <div class="txt">
-                <h5>This is LYS</h5>
+                <h2 class="h5">This is LYS</h2>
                 <p>
                     To present our concept, we created a video that shows the
                     potential of LYS. It demonstrates how LYS can be used in
@@ -143,7 +137,7 @@
             </div>
             <YouTubeVideoEmbed url={LYSVideourl} project="LYS" />
             <div class="txt">
-                <h5>Interactive Prototype</h5>
+                <h2 class="h5">Interactive Prototype</h2>
                 <p>
                     To make our vision for LYS and Pilot tangible, we developed
                     a prototype that is trained with our own AI model. If
@@ -160,11 +154,8 @@
             />
         </div>
     </div>
-    <Credits
-        myRole="concept, visual Design, video film and editing"
-        duration="two months"
-        {teamNames}
-    />
+
+    <Credits project="lys" />
 
     <MoreProjects projectNames={selectedProjects} />
     <div class="startpageWrapper">

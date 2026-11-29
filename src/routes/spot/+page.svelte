@@ -20,20 +20,14 @@
         },
     ];
     let selectedProjects = ["BEN", "LYS"];
+    import Seo from "$lib/components/Seo.svelte";
+    import { projectSeo } from "$lib/projects.js";
+
+    const seo = projectSeo("spot");
 </script>
 
-<svelte:head>
-    <title>Spot — A spatial computing tool</title>
-    <meta name="description" content="Spot is a spatial computing tool for capturing, organising, and using ideas — an Invention Design project." />
-    <link rel="canonical" href="https://timbluthardt.com/spot" />
-    <meta property="og:title" content="Spot — A spatial computing tool" />
-    <meta property="og:description" content="A spatial computing tool for thinking, keeping and using ideas." />
-    <meta property="og:url" content="https://timbluthardt.com/spot" />
-    <meta property="og:image" content="/images/Spot/Spot1.png" />
-    <meta name="twitter:title" content="Spot — A spatial computing tool" />
-    <meta name="twitter:description" content="A spatial computing tool for thinking, keeping and using ideas." />
-    <meta name="twitter:image" content="/images/Spot/Spot1.png" />
-</svelte:head>
+<Seo {...seo} />
+
 
 <main>
     <ProjectHeader
@@ -48,10 +42,10 @@
         <div class="savespaceTop"></div>
         <div class="project_layout">
             <div class="txt">
-                <h5>
+                <h1 class="h5">
                     Spot – a spatial computing tool for thinking, keeping, and
                     using ideas
-                </h5>
+                </h1>
                 <p>
                     The task involved identifying signals and trends in
                     technology and selecting one that we believe has the
@@ -64,7 +58,7 @@
                 </p>
             </div>
             <div class="txt">
-                <h5>Problem we are solving</h5>
+                <h2 class="h5">Problem we are solving</h2>
                 <p>
                     Every day, we receive countless pieces of information from
                     various sources. Whether it's feedback at university, a
@@ -81,9 +75,9 @@
                     of your own ideas.
                 </p>
             </div>
-            <img src="../images/Spot/SpotIdeation.png" alt="Spot" />
+            <img src="../images/Spot/SpotIdeation.webp" alt="Spot future scenario: living spaces with ideas placed in the room" loading="lazy" />
             <div class="txt">
-                <h5>Future Scenario</h5>
+                <h2 class="h5">Future Scenario</h2>
                 <div></div>
             </div>
             <div class="quote">
@@ -93,7 +87,7 @@
                 </p>
             </div>
             <div class="txt">
-                <h5>Spot</h5>
+                <h2 class="h5">Spot</h2>
                 <p>
                     Our tool works with spots – but what exactly are spots?
                     Various types of information can be stored in the spots.
@@ -128,7 +122,7 @@
                 </p>
             </div>
             <div class="txt">
-                <h5>Immersive Space</h5>
+                <h2 class="h5">Immersive Space</h2>
                 <p>
                     Sometimes, you may want to actively engage with your
                     thoughts. For this purpose, there is the Immersive Space.
@@ -144,11 +138,11 @@
                 </p>
             </div>
             <Image
-                src="../images/Spot/ImmersiveSpace.png"
+                src="../images/Spot/ImmersiveSpace.webp"
                 caption="Immersive Space"
             />
             <div class="txt">
-                <h5>Spot already today</h5>
+                <h2 class="h5">Spot already today</h2>
                 <p>
                     To make our vision for Spot tangible, we built a prototype
                     for the Apple Vision Pro. This allows us to create and
@@ -160,11 +154,11 @@
                 </p>
             </div>
             <Image
-                src="../images/Spot/SpotPrototype.png"
+                src="../images/Spot/SpotPrototype.webp"
                 caption="Apple Vision Pro Prototype"
             />
             <div class="txt">
-                <h5>This is Spot</h5>
+                <h2 class="h5">This is Spot</h2>
                 <p>
                     To present our concept, we created a video that shows the
                     potential of Spot. The video shows how Spot can be used in
@@ -177,7 +171,7 @@
             </div>
             <YouTubeVideoEmbed url={SpotVideourl} project="Spot" />
             <div class="txt">
-                <h5>What's next?</h5>
+                <h2 class="h5">What's next?</h2>
                 <p>
                     Our vision for Spot goes further. The concept is infinitely
                     expandable. What if institutions like universities could use
@@ -187,7 +181,7 @@
                 </p>
             </div>
             <div class="txt">
-                <h5>Spot at Exhibition</h5>
+                <h2 class="h5">Spot at Exhibition</h2>
                 <p>
                     We had the opportunity to present Spot not only at our
                     internal semester exhibition but also at the Make
@@ -197,16 +191,13 @@
                 </p>
             </div>
             <Image
-                src="../images/Spot/SpotExhibition.png"
+                src="../images/Spot/SpotExhibition.webp"
                 caption="'Make' Exhibition"
             />
         </div>
     </div>
-    <Credits
-        myRole="concept, visual Design, video film and editing"
-        duration="four months"
-        {teamNames}
-    />
+
+    <Credits project="spot" />
 
     <MoreProjects projectNames={selectedProjects} />
     <div class="startpageWrapper">

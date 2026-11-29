@@ -23,11 +23,11 @@
     let videoLoaded = false; // Controls whether the video is loaded
 
     let thumbnails = {
-        Spot: "../images/Spot/SpotVideoThumbnail.png",
-        Growceries: "../images/Growceries/GrowVideoThumbnail.png",
-        Respiratory: "../images/RespyCard.png",
-        Xtend: "../images/XtendCard.png",
-        LYS: "../images/LYS/LYS_Videothumbnail.png",
+        Spot: "../images/Spot/SpotVideoThumbnail.webp",
+        Growceries: "../images/Growceries/GrowVideoThumbnail.webp",
+        Respiratory: "../images/RespyCard.webp",
+        Xtend: "../images/XtendCard.webp",
+        LYS: "../images/LYS/LYS_Videothumbnail.webp",
     };
 </script>
 

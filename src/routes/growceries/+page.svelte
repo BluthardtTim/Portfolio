@@ -1,4 +1,5 @@
 <script>
+    import Credits from "$lib/components/Credits.svelte";
     import Footer from "$lib/components/Footer.svelte";
     import Image from "$lib/components/Image.svelte";
     import MoreProjects from "$lib/components/MoreProjects.svelte";
@@ -22,20 +23,14 @@
             portfolio: "hannahsofie.de"
         }
     ];
+    import Seo from "$lib/components/Seo.svelte";
+    import { projectSeo } from "$lib/projects.js";
+
+    const seo = projectSeo("growceries");
 </script>
 
-<svelte:head>
-    <title>Growceries — Local food, less waste</title>
-    <meta name="description" content="Growceries connects local farmers with consumers to reduce food waste — a Google Design Sprint project." />
-    <link rel="canonical" href="https://timbluthardt.com/growceries" />
-    <meta property="og:title" content="Growceries — Local food, less waste" />
-    <meta property="og:description" content="A platform connecting local farmers with consumers to reduce food waste." />
-    <meta property="og:url" content="https://timbluthardt.com/growceries" />
-    <meta property="og:image" content="/images/Growceries/Grow1.png" />
-    <meta name="twitter:title" content="Growceries — Local food, less waste" />
-    <meta name="twitter:description" content="A platform connecting local farmers with consumers to reduce food waste." />
-    <meta name="twitter:image" content="/images/Growceries/Grow1.png" />
-</svelte:head>
+<Seo {...seo} />
+
 
 <main>
     <ProjectHeader
@@ -50,7 +45,7 @@
         <div class="savespaceTop"></div>
         <div class="project_layout">
             <div class="txt">
-                <h5>Outcome of a Design Sprint</h5>
+                <h1 class="h5">Growceries – a local food platform from a Design Sprint</h1>
                 <p>
                     As part of a university project, this project focuses on the concept
                     and design of an app that aims to prevent food waste. The project
@@ -61,11 +56,11 @@
                 </p>
             </div>
             <Image
-                src="../images/Growceries/GrowSprint.png"
+                src="../images/Growceries/GrowSprint.webp"
                 caption="Google Design Sprint structure"
             />
             <div class="txt">
-                <h5>What is Growceries?</h5>
+                <h2 class="h5">What is Growceries?</h2>
                 <p>
                     Growceries is an MVP, a platform where farmers can reach out to
                     customers and customers can find locally grown food. Food waste can
@@ -76,11 +71,11 @@
             </div>
     
             <Image
-                src="../images/Growceries/GrowFlow.png"
+                src="../images/Growceries/GrowFlow.webp"
                 caption="Workflow of Growceries"
             />
             <div class="txt">
-                <h5>Design Process</h5>
+                <h2 class="h5">Design Process</h2>
                 <p>
                     First, we interviewed potential users to gain valuable
                     insights. Speaking to our target group, local farmers, and
@@ -112,7 +107,7 @@
                 </p>
             </div>
             <div class="txt">
-                <h5>Branding</h5>
+                <h2 class="h5">Branding</h2>
                 <p>
                     To create a professional look for our app, we developed
                     brand guidelines and applied them to our product. These guidelines
@@ -121,9 +116,9 @@
                     application.
                 </p>
             </div>
-            <img src="../images/Growceries/GrowBranding.png" alt="Branding" />
+            <img src="../images/Growceries/GrowBranding.webp" alt="Growceries branding: logo, colour palette, icons and illustrations" loading="lazy" />
             <div class="txt">
-                <h5>Outcome of the project</h5>
+                <h2 class="h5">Outcome of the project</h2>
                 <p>
                     The result of the project is a fully functional prototype of the
                     Growceries app. The app connects local farmers with consumers,
@@ -135,6 +130,8 @@
             <YouTubeVideoEmbed url={GrowceriesVideourl} project="Growceries" />
         </div>
     </div>
+    <Credits project="growceries" />
+
     <MoreProjects projectNames={selectedProjects} />
     <div class="startpageWrapper">
         <Footer />

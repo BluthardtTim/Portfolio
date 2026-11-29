@@ -9,9 +9,9 @@
       semesterinfo: "– a concept of how consuming news and social threads online can be more thoughtful and save",
       imgClass: "backgroundimgGrow",
       videoUrl: "path/to/grow-video.mp4",
-      imgUrl1: "../images/BEN/BEN1.png",
-      imgUrl2: "../images/BEN/BEN2.png",
-      imgUrl3: "../images/BEN/BEN3.png",
+      imgUrl1: "../images/BEN/BEN1.webp",
+      imgUrl2: "../images/BEN/BEN2.webp",
+      imgUrl3: "../images/BEN/BEN3.webp",
     },
     {
       id: 3,
@@ -20,9 +20,9 @@
       semesterinfo: "– how can we bring human and technology closer together?",
       imgClass: "backgroundimgTraumpalast",
       videoUrl: "../videos/TraumpalastKeyvisual.mp4",
-      imgUrl1: "../images/LYS/LYS1.png",
-      imgUrl2: "../images/LYS/LYS2.png",
-      imgUrl3: "../images/LYS/LYS3.png",
+      imgUrl1: "../images/LYS/LYS1.webp",
+      imgUrl2: "../images/LYS/LYS2.webp",
+      imgUrl3: "../images/LYS/LYS3.webp",
     },
     {
       id: 1,
@@ -32,9 +32,9 @@
       semesterinfo: "Invention Design",
       imgClass: "backgroundimgSpot",
       videoUrl: "../videos/SpotKeyvisual.mp4",
-      imgUrl1: "../images/Spot/Spot1.png",
-      imgUrl2: "../images/Spot/Spot2.png",
-      imgUrl3: "../images/Spot/Spot3.png",
+      imgUrl1: "../images/Spot/Spot1.webp",
+      imgUrl2: "../images/Spot/Spot2.webp",
+      imgUrl3: "../images/Spot/Spot3.webp",
     },
   ];
 

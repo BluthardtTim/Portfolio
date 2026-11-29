@@ -7,8 +7,12 @@
     export let duration;
     export let teamNames;
 
-    function goBack() {
-        window.history.back();
+    // Real link for crawlers/keyboards; use history when coming from this site.
+    function goBack(event) {
+        if (document.referrer.startsWith(window.location.origin)) {
+            event.preventDefault();
+            window.history.back();
+        }
     }
 </script>
 
@@ -16,14 +20,13 @@
     <div class="Projectbunner">
         <div class="pageWrapper">
             <!-- <div class="savespaceTop"></div> -->
-            <!-- svelte-ignore a11y-click-events-have-key-events -->
-            <!-- svelte-ignore a11y-no-noninteractive-element-interactions -->
-            <img
-                class="back"
-                src="../images/icons/arrow-left-light.svg"
-                alt="back-arrow"
-                on:click={goBack}
-            />
+            <a href="/" on:click={goBack} aria-label="Back to all projects">
+                <img
+                    class="back"
+                    src="../images/icons/arrow-left-light.svg"
+                    alt=""
+                />
+            </a>
             <!-- <h1>{title}</h1>
             <h3 id="description">{description}</h3> -->
             <!-- <div class="CaseStudyCredits">

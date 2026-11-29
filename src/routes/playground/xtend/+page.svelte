@@ -1,4 +1,5 @@
 <script>
+    import Credits from "$lib/components/Credits.svelte";
     import Footer from "$lib/components/Footer.svelte";
     import Image from "$lib/components/Image.svelte";
     import ProjectHeader from "$lib/components/ProjectHeader.svelte";
@@ -6,7 +7,13 @@
 
     let teamNames = ["Amelie", "Julia", "Tim"];
     let selectedProjects = ["Spot", "Growceries"];
+    import Seo from "$lib/components/Seo.svelte";
+    import { projectSeo } from "$lib/projects.js";
+
+    const seo = projectSeo("xtend");
 </script>
+
+<Seo {...seo} />
 
 <main>
     <ProjectHeader
@@ -21,7 +28,7 @@
         <div class="savespaceTop"></div>
         <div class="project_layout">
             <div class="txt">
-                <h5>What is Xtend?</h5>
+                <h1 class="h5">Xtend – a one-hand controller for a Jenga robot</h1>
                 <p>
                     This was a university project where the goal of the project
                     was to design and develop a controller to easily navigate a
@@ -36,7 +43,7 @@
             </div>
 
             <div class="txt">
-                <h5>The robot</h5>
+                <h2 class="h5">The robot</h2>
                 <p>
                     The robot was not built by us, it was given to us by our
                 professors at the university. So we had to build every function
@@ -50,23 +57,25 @@
             </div>
         </div>
         <Image
-            src="../images/Xtend/robotControlls.png"
+            src="../images/Xtend/robotControlls.webp"
             caption="movement of the robot"
         />
-        <Image src="../images/Xtend/robot.png" caption="" />
+        <Image src="../images/Xtend/robot.webp" caption="" alt="The Jenga robot next to a Jenga tower, from three angles" />
 
         <div class="spacer"></div>
-        <h5>Prototype</h5>
-        <Image src="../images/Xtend/prototype.png" caption="" />
+        <h2 class="h5">Prototype</h2>
+        <Image src="../images/Xtend/prototype.webp" caption="" alt="Building and testing the Xtend controller prototype" />
 
         <div class="spacer"></div>
-        <h5>Xtend</h5>
-        <Image src="../images/Xtend/xtend.png" caption="" />
+        <h2 class="h5">Xtend</h2>
+        <Image src="../images/Xtend/xtend.webp" caption="" alt="The final Xtend one-hand controller from several angles" />
 
         <div class="spacer"></div>
-        <h5>This is Xtend</h5>
+        <h2 class="h5">This is Xtend</h2>
         <YouTubeVideoEmbed url="https://youtu.be/2iG09vxBUnU" project="Xtend" />
     </div>
+    <Credits project="xtend" />
+
     <div class="startpageWrapper">
         <Footer />
     </div>

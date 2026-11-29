@@ -1,8 +1,10 @@
 <script>
     import { onMount, tick } from "svelte";
     import { page } from "$app/stores";
+    import { browser } from "$app/environment";
 
-    $: isEmbed = $page.url.searchParams.get('embed') === '1';
+    // Pages are prerendered, so query params are only readable in the browser.
+    $: isEmbed = browser && $page.url.searchParams.get('embed') === '1';
 
     let selectedItem = "projects";
     let highlightLeft = "160px";

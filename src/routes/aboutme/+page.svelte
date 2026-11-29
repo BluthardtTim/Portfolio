@@ -2,16 +2,29 @@
     import Footer from "$lib/components/Footer.svelte";
     import MeIcons from "$lib/components/MeIcons.svelte";
 
+    import Seo from "$lib/components/Seo.svelte";
+
+    const seo = {
+        "title": "About Tim Bluthardt — Interaction Designer",
+        "description": "Hi, I'm Tim — an Interaction Designer studying at HfG Schwäbisch Gmünd with a passion for new technologies, UX, and physical computing.",
+        "path": "/aboutme",
+        "image": "/og/aboutme.jpg",
+        "type": "profile",
+        "jsonLd": [
+            {
+                "@context": "https://schema.org",
+                "@type": "ProfilePage",
+                "url": "https://timbluthardt.com/aboutme",
+                "mainEntity": {
+                    "@id": "https://timbluthardt.com/#person"
+                }
+            }
+        ]
+    };
 </script>
 
-<svelte:head>
-    <title>About — Tim Bluthardt</title>
-    <meta name="description" content="Hi, I'm Tim — an Interaction Designer studying at HfG Schwäbisch Gmünd with a passion for new technologies, UX, and physical computing." />
-    <link rel="canonical" href="https://timbluthardt.com/aboutme" />
-    <meta property="og:title" content="About — Tim Bluthardt" />
-    <meta property="og:description" content="Interaction Designer studying at HfG Schwäbisch Gmünd." />
-    <meta property="og:url" content="https://timbluthardt.com/aboutme" />
-</svelte:head>
+<Seo {...seo} />
+
 
 <main>
     <div class="pageWrapper">
@@ -19,7 +32,7 @@
         <div class="project_layout">
             <div class="txt">
                 <div>
-                    <h5>Hi, I'm Tim</h5>
+                    <h1 class="h5">Hi, I'm Tim</h1>
                     <h6>I design digital products</h6>
                 </div>
                 <p>

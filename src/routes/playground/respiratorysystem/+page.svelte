@@ -1,4 +1,5 @@
 <script>
+    import Credits from "$lib/components/Credits.svelte";
     import Footer from "$lib/components/Footer.svelte";
     import Image from "$lib/components/Image.svelte";
     import ProjectHeader from "$lib/components/ProjectHeader.svelte";
@@ -8,7 +9,13 @@
     let teamNames = ["Moritz Schneidawind", "Ceren Celik"];
     let selectedProjects = ["Spot", "Growceries"];
     let RespiratoryVideourl = "https://youtu.be/wimssUKgVVg";
+    import Seo from "$lib/components/Seo.svelte";
+    import { projectSeo } from "$lib/projects.js";
+
+    const seo = projectSeo("respiratorysystem");
 </script>
+
+<Seo {...seo} />
 
 <main>
     <ProjectHeader
@@ -21,7 +28,7 @@
     <div id="wrapper" class="pageWrapper">
         <div class="savespaceTop"></div>
         <div>
-            <h5>Overview of the project</h5>
+            <h1 class="h5">Discover your Respiratory System – an interactive exhibition</h1>
             <p class="twocoloumns">
                 Our goal was to create an interactive exhibition design centered
                 around the theme of "Our Respiratory System." Through studying
@@ -35,7 +42,7 @@
         </div>
         <div class="spacer"></div>
         <div>
-            <h5>Design Prozess</h5>
+            <h2 class="h5">Design Prozess</h2>
             <p class="twocoloumns">
                 From the very beginning, we explored various approaches to
                 present the breathing system interactively. The challenge was to
@@ -51,7 +58,7 @@
         </div>
         <div class="spacer"></div>
         <div>
-            <h5>Project</h5>
+            <h2 class="h5">Project</h2>
             <p class="twocoloumns">
                 Our project offers an interactive experience that visualizes your
                 lungs in real-time on a monitor, allowing you to explore and
@@ -65,12 +72,12 @@
             </p>
         </div>
         <Image
-            src="../images/Respiratory/project.png"
+            src="../images/Respiratory/project.webp"
             caption="Project at the exebition"
         />
         <div class="spacer"></div>
         <div>
-            <h5>Technical Background</h5>
+            <h2 class="h5">Technical Background</h2>
             <p class="twocoloumns">
                 The experience includes a pulse sensor that scans your
                 pulse for 10 seconds. The average pulse value from this scan is
@@ -83,10 +90,12 @@
             </p>
         </div>
         <div class="spacer"></div>
-        <h5>The final exhibition setup</h5>
+        <h2 class="h5">The final exhibition setup</h2>
         <YouTubeVideoEmbed url={RespiratoryVideourl} project='Respiratory'/>
 
     </div>
+    <Credits project="respiratorysystem" />
+
     <div class="startpageWrapper">
         <Footer />
     </div>

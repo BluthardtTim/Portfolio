@@ -1,5 +1,15 @@
 <script>
+    import Seo from "$lib/components/Seo.svelte";
+
+    const seo = {
+        "title": "Imprint — Tim Bluthardt",
+        "description": "Legal information (Impressum) for timbluthardt.com.",
+        "path": "/imprint",
+        "noindex": true
+    };
 </script>
+
+<Seo {...seo} />
 <div class="spacer"></div>
 <div class="pageWrapper">
     <h1>Impressum</h1>

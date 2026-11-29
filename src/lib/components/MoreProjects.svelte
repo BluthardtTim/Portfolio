@@ -8,46 +8,46 @@
             title: "Spot",
             description:
                 "A spatial computing tool for thinking, keeping and using ideas.",
-            imageUrl: "../images/Spot/Spot1.png",
+            imageUrl: "../images/Spot/Spot1.webp",
             route: "spot",
         },
         Growceries: {
             title: "Growceries",
             description:
                 "An application that connects local farmers to reduce food waste",
-            imageUrl: "../images/Growceries/Grow1.png",
+            imageUrl: "../images/Growceries/Grow1.webp",
             route: "growceries",
         },
         Xtend: {
             title: "Xtend",
             description: "The innovative way of playing Jenga",
-            imageUrl: "../images/XtendCard_mobile.png",
-            route: "xtend",
+            imageUrl: "../images/XtendCard_mobile.webp",
+            route: "playground/xtend",
         },
         Respiratory: {
-            title: "Respiratory",
+            title: "Respiratory System",
             description: "An interactive exhibition design",
-            imageUrl: "../images/RespyCard_mobile.png",
-            route: "respiratory",
+            imageUrl: "../images/RespyCard_mobile.webp",
+            route: "playground/respiratorysystem",
         },
         Traumpalast: {
             title: "Traumpalast App Redesign",
             description: "An Application Redesign",
-            imageUrl: "../images/Traumpalast/Traum1.png",
+            imageUrl: "../images/Traumpalast/Traum1.webp",
             route: "traumpalast",
         },
         LYS: {
             title: "LYS",
             description:
                 "Interactions shaped around you",
-            imageUrl: "../images/LYS/LYSBanner.png",
+            imageUrl: "../images/LYS/LYSBanner.webp",
             route: "lys",
         },
         BEN: {
             title: "BEN",
             description:
                 "The App for Better Evidence News",
-            imageUrl: "../images/BEN/BEN1.png",
+            imageUrl: "../images/BEN/BEN1.webp",
             route: "ben",
         },
     };

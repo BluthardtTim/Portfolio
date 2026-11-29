@@ -4,19 +4,18 @@
     import Footer from "$lib/components/Footer.svelte";
     import HeaderDesignPortfolio from "$lib/components/HeaderDesignPortfolio.svelte";
     import Techstack from "$lib/components/Techstack.svelte";
+    import Seo from "$lib/components/Seo.svelte";
+
+    const seo = {
+        "title": "Tim Bluthardt — Interaction Designer | Portfolio",
+        "description": "Portfolio of Tim Bluthardt, Interaction Designer studying at HfG Schwäbisch Gmünd: case studies in UX, product design, spatial and physical computing.",
+        "path": "/",
+        "image": "/og/home.jpg"
+    };
 </script>
 
-<svelte:head>
-    <title>Tim Bluthardt — Digital Product Designer</title>
-    <meta name="description" content="Portfolio of Tim Bluthardt — Digital Product Designer studying at HfG Schwäbisch Gmünd. Exploring UX, product design, and new technologies." />
-    <link rel="canonical" href="https://timbluthardt.com/" />
-    <meta property="og:title" content="Tim Bluthardt — Interaction Designer" />
-    <meta property="og:description" content="Portfolio of Tim Bluthardt — Interaction Designer studying at HfG Schwäbisch Gmünd." />
-    <meta property="og:url" content="https://timbluthardt.com/" />
-    <meta property="og:image" content="/images/BEN/BEN1.png" />
-    <meta name="twitter:title" content="Tim Bluthardt — Interaction Designer" />
-    <meta name="twitter:description" content="Portfolio of Tim Bluthardt — Interaction Designer studying at HfG Schwäbisch Gmünd." />
-</svelte:head>
+<Seo {...seo} />
+
 
 <main>
     <HeaderDesignPortfolio />
@@ -28,7 +27,7 @@
             <div class="txt">
                 <div></div>
                 <div>
-                    <h5>Let’s connect and bring ideas to life!</h5>
+                    <h2 class="h5">Let’s connect and bring ideas to life!</h2>
                     <p>
                         If your interested to chat about emerging topics. I'm always happy to have a coffee chat and talk!
                     </p>
@@ -58,7 +57,7 @@
         color: var(--text);
         max-width: 900px;
     }
-    h5 {
+    .h5 {
         margin-bottom: 2rem;
     }
 </style>

@@ -1,33 +1,33 @@
 <script>
   const images = [
-    { url: '../images/gallerie/02.jpg' },
-    { url: '../images/gallerie/03.jpg' },
-    { url: '../images/gallerie/04.jpg' },
-    { url: '../images/gallerie/05.jpg' },
-    { url: '../images/gallerie/06.jpg' },
-    { url: '../images/gallerie/07.jpg' },
-    { url: '../images/gallerie/08.jpg' },
-    { url: '../images/gallerie/09.jpg' },
-    { url: '../images/gallerie/11.jpg' },
-    { url: '../images/gallerie/12.jpg' },
-    { url: '../images/gallerie/13.jpg' },
-    { url: '../images/gallerie/14.jpg' },
-    { url: '../images/gallerie/15.jpg' },
-    { url: '../images/gallerie/16.jpg' },
-    { url: '../images/gallerie/17.jpg' },
-    { url: '../images/gallerie/18.jpg' },
-    { url: '../images/gallerie/19.jpg' },
-    { url: '../images/gallerie/20.jpg' },
-    { url: '../images/gallerie/21.jpg' },
-    { url: '../images/gallerie/22.jpg' },
-    { url: '../images/gallerie/23.jpg' },
+    { url: '../images/gallerie/02.webp' },
+    { url: '../images/gallerie/03.webp' },
+    { url: '../images/gallerie/04.webp' },
+    { url: '../images/gallerie/05.webp' },
+    { url: '../images/gallerie/06.webp' },
+    { url: '../images/gallerie/07.webp' },
+    { url: '../images/gallerie/08.webp' },
+    { url: '../images/gallerie/09.webp' },
+    { url: '../images/gallerie/11.webp' },
+    { url: '../images/gallerie/12.webp' },
+    { url: '../images/gallerie/13.webp' },
+    { url: '../images/gallerie/14.webp' },
+    { url: '../images/gallerie/15.webp' },
+    { url: '../images/gallerie/16.webp' },
+    { url: '../images/gallerie/17.webp' },
+    { url: '../images/gallerie/18.webp' },
+    { url: '../images/gallerie/19.webp' },
+    { url: '../images/gallerie/20.webp' },
+    { url: '../images/gallerie/21.webp' },
+    { url: '../images/gallerie/22.webp' },
+    { url: '../images/gallerie/23.webp' },
   ];
 </script>
 
 <main>
   <div class="gallery">
     {#each images as image}
-      <img src={image.url} alt="Gallery Image" />
+      <img src={image.url} alt="Photo by Tim Bluthardt" loading="lazy" />
     {/each}
   </div>
 </main>

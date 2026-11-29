@@ -19,20 +19,14 @@
         },
     ];
     let selectedProjects = ["LYS", "Spot"];
+    import Seo from "$lib/components/Seo.svelte";
+    import { projectSeo } from "$lib/projects.js";
+
+    const seo = projectSeo("ben");
 </script>
 
-<svelte:head>
-    <title>BEN — Better Evidence News</title>
-    <meta name="description" content="BEN is an app concept for better evidence-based news consumption — a UX design project." />
-    <link rel="canonical" href="https://timbluthardt.com/ben" />
-    <meta property="og:title" content="BEN — Better Evidence News" />
-    <meta property="og:description" content="An app concept for more thoughtful and evidence-based news consumption." />
-    <meta property="og:url" content="https://timbluthardt.com/ben" />
-    <meta property="og:image" content="/images/BEN/BEN1.png" />
-    <meta name="twitter:title" content="BEN — Better Evidence News" />
-    <meta name="twitter:description" content="An app concept for more thoughtful and evidence-based news consumption." />
-    <meta name="twitter:image" content="/images/BEN/BEN1.png" />
-</svelte:head>
+<Seo {...seo} />
+
 
 <main>
     <ProjectHeader
@@ -47,7 +41,7 @@
         <div class="savespaceTop"></div>
         <div class="project_layout">
             <div class="txt">
-                <h5>BEN – The App for Better Evidence News</h5>
+                <h1 class="h5">BEN – The App for Better Evidence News</h1>
                 <p>
                     In today's world, we are confronted with countless pieces of
                     information - news, opinions, and data from every conceivable
@@ -93,10 +87,10 @@
                 />
             </ScrollFullscreenVideo>
             <div class="txt">
-                <h5>
+                <h2 class="h5">
                     “related”, “supportive”, and “contrary” links form a
                     complete topic
-                </h5>
+                </h2>
                 <p>
                     People can import articles they find on the World Wide Web
                     and are given an environment to safely consume them, share
@@ -112,9 +106,9 @@
                 </p>
             </div>
             <div class="txt">
-                <h5>
+                <h2 class="h5">
                     Include the experts, but not everybody has to be an expert
-                </h5>
+                </h2>
                 <p>
                     To serve both experts and “news-find-me” people, we built
                     network community features that make it possible to
@@ -122,7 +116,7 @@
                 </p>
             </div>
             <div class="txt">
-                <img src="../images/BEN/BEN_Network.png" alt="" />
+                <img src="../images/BEN/BEN_Network.webp" alt="BEN network community feature: a comment from an expert on a linked source" loading="lazy" />
                 <p>
                     People who are familiar with specific topics or are
                     naturally curious can help investigate things for people
@@ -133,7 +127,7 @@
                 </p>
             </div>
             <div class="txt">
-                <h5>Close the circle</h5>
+                <h2 class="h5">Close the circle</h2>
                 <p>
                     To close the circle of importing “dirty” news into our app,
                     we also thought about how to put the “clean”, investigated
@@ -141,7 +135,7 @@
                 </p>
             </div>
             <div class="txt">
-                <img src="../images/BEN/BEN_Map.png" alt="" />
+                <img src="../images/BEN/BEN_Map.webp" alt="BEN app on a phone showing a news topic as a map of linked sources" loading="lazy" />
                 <p>
                     So when a user shares a topic from BEN with someone who
                     doesn’t have the app, they share a cluster showcasing the
@@ -150,14 +144,11 @@
                 </p>
             </div>
             <div class="spacer"></div>
-            <img src="../images/BEN/BenQuadscreen.png" alt="" />
+            <img src="../images/BEN/BenQuadscreen.webp" alt="BEN app screens for creating links between sources to form a complete topic" loading="lazy" />
         </div>
     </div>
-    <Credits
-        myRole="research, concept, UX design, UI design"
-        duration="two months"
-        {teamNames}
-    />
+
+    <Credits project="ben" />
 
     <MoreProjects projectNames={selectedProjects} />
     <div class="startpageWrapper">

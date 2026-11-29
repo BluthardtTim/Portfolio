@@ -19,7 +19,7 @@
     <div id="iconwrapper">
         {#each icons as icon, index}
             <div class="meicon">
-                <img src={icon} alt="Icon" />
+                <img src={icon} alt="" />
                 <div class="tooltip">{tooltips[index]}</div>
             </div>
         {/each}
