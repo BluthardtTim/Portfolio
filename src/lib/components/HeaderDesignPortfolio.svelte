@@ -105,7 +105,7 @@
 
     .subtitle {
         color: var(--text);
-        margin: -20px 0 20px 0;
+        margin: -28px 0 20px 0;
         font-size: 22px;
     }
 

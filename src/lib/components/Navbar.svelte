@@ -7,11 +7,11 @@
     $: isEmbed = browser && $page.url.searchParams.get('embed') === '1';
 
     let selectedItem = "projects";
-    let highlightLeft = "160px";
+    let highlightLeft = "0px";
     let highlightWidth = "0px";
     let ismobile = false;
 
-    let projectsButton, aboutMeButton, playgroundButton;
+    let projectsButton, aboutMeButton, playgroundButton, highlightEl;
 
     async function setSelected(button) {
         selectedItem = button;
@@ -54,9 +54,23 @@
             selectedItem = "projects"; // fallback
         }
 
-        await tick(); // warte auf DOM update
-        await document.fonts.ready; // warte auf Schriftarten
-        updateHighlightPosition();
+        await tick();
+        await document.fonts.ready;
+
+        const buttonMap = { projects: projectsButton, aboutme: aboutMeButton, playground: playgroundButton };
+        const btn = buttonMap[selectedItem];
+        if (btn && highlightEl) {
+            // Snap to center of active button with no transition
+            highlightEl.style.transition = 'none';
+            highlightEl.style.left = `${btn.offsetLeft + btn.offsetWidth / 2}px`;
+            highlightEl.style.width = '0px';
+            // Force a synchronous layout so the snap position is committed
+            highlightEl.getBoundingClientRect();
+            // Restore CSS transition and animate to final position
+            highlightEl.style.transition = '';
+            highlightEl.style.left = `${btn.offsetLeft}px`;
+            highlightEl.style.width = `${btn.offsetWidth}px`;
+        }
     });
 
     // Reagiere auf Route-Wechsel und halte die Highlight-Position synchron
@@ -74,6 +88,7 @@
         <div class="NavbarWrapper">
             <div
                 class="highlight"
+                bind:this={highlightEl}
                 style="left: {highlightLeft}; width: {highlightWidth};"
             ></div>
 
@@ -191,14 +206,13 @@
 
     .highlight {
         position: absolute;
-        /* füllt vertikal exakt zwischen dem Innenabstand */
         top: 4px;
         bottom: 4px;
         background-color: white;
         border-radius: 24px;
         transition: left 0.45s cubic-bezier(0.4, 0, 0.2, 1), width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
         z-index: 0;
-        pointer-events: none; /* Highlight soll Klicks nicht abfangen */
+        pointer-events: none;
     }
     .active {
         color: #272727;
